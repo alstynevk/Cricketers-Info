@@ -1,0 +1,46 @@
+Total Players = COUNTROWS(Fact_Players)
+
+Female Players =
+CALCULATE(
+    [Total Players],
+    Fact_Players[gender] = "f"
+)
+
+Female Representation % =
+DIVIDE([Female Players], [Total Players], 0)
+
+Average Clean Age =
+CALCULATE(
+    AVERAGE(Fact_Players[AgeYears]),
+    Fact_Players[IsPlaceholderDOB] = 0,
+    Fact_Players[AgeYears] >= 15,
+    Fact_Players[AgeYears] <= 60
+)
+
+Placeholder DOB % =
+DIVIDE(
+    CALCULATE([Total Players], Fact_Players[IsPlaceholderDOB] = 1),
+    [Total Players],
+    0
+)
+
+Pace Bowling Share % =
+VAR PaceCount = CALCULATE([Total Players], Fact_Players[BowlingCategory] = "Pace / Seam")
+VAR KnownBowlers = CALCULATE([Total Players], Fact_Players[BowlingCategory] <> "Unknown")
+RETURN DIVIDE(PaceCount, KnownBowlers, 0)
+
+Left-Hand Bat Share % =
+VAR LeftBat = CALCULATE([Total Players], Fact_Players[battingstyle] = "left-hand-bat")
+VAR KnownBat = CALCULATE([Total Players], NOT(ISBLANK(Fact_Players[battingstyle])))
+RETURN DIVIDE(LeftBat, KnownBat, 0)
+
+Profile Completeness Score % =
+AVERAGEX(
+    Fact_Players,
+    (
+        IF(Fact_Players[IsPlaceholderDOB] = 0, 1, 0) +
+        IF(NOT(ISBLANK(Fact_Players[battingstyle])), 1, 0) +
+        IF(NOT(ISBLANK(Fact_Players[bowlingstyle])), 1, 0) +
+        Fact_Players[HasCustomPhoto]
+    ) / 4
+)
