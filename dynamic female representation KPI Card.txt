@@ -1,0 +1,1 @@
+=COUNTIFS(tbl_Players[gender], "f") / COUNTA(tbl_Players[id])

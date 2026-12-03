@@ -1,0 +1,1 @@
+=IF(OR([@dateofbirth]="01-01-2000", [@dateofbirth]="01-01-2001", [@dateofbirth]="01-01-2002", [@dateofbirth]="01-01-2003", [@dateofbirth]="01-01-2004", [@dateofbirth]="0000-00-00"), "Placeholder/Invalid", "Valid")

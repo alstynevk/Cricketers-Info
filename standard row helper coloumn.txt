@@ -1,0 +1,1 @@
+=IF(ISNUMBER(SEARCH("Batter", [@position])), "Batsman", IF(ISNUMBER(SEARCH("Allrounder", [@position])), "Allrounder", [@position]))

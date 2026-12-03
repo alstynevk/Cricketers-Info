@@ -1,0 +1,15 @@
+global-cricket-talent-analytics/
+│
+├── README.md                                  # Executive project documentation (copy-paste below)
+├── data/
+│   └── players_data_with_all_info.csv         # Raw dataset (17,385 records, 16 columns)
+├── sql/
+│   └── cricket_analytics_tsql.sql             # MS SQL Server (T-SQL) cleaning & EDA script
+├── excel/
+│   └── Cricket_Talent_Dashboard.xlsx          # Power Query, Pivot Tables & KPI Dashboard
+├── powerbi/
+│   └── Cricket_Scouting_Intelligence.pbix     # Star Schema, DAX Measures & Executive Report
+└── images/
+    ├── screenshot_1_sql_audit.png             # SQL Data Quality & Completeness Audit
+    ├── screenshot_2_excel_dashboard.png       # MS Excel Executive Dashboard
+    └── screenshot_3_powerbi_dashboard.png     # Power BI Executive Report
